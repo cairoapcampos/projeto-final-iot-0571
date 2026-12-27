@@ -71,3 +71,7 @@ validado para uso agrícola real. Não inclua saídas simuladas como evidências
 ## Licença de uso acadêmico
 
 Código de demonstração para estudo, revisão e adaptação pelo aluno.
+
+## Proteção da branch principal
+
+A branch main exige Pull Request e aprovação dos testes automatizados pelo check validar-projeto-0571 antes do merge.
