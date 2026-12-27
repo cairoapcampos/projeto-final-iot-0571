@@ -1,0 +1,21 @@
+{
+  "aluno_id": "aluno-0571",
+  "device_id": "sensor-0571",
+  "execucao": "0571-20261227T213906Z-162111",
+  "total_recebidos": 7,
+  "eventos_validos": 5,
+  "eventos_duplicados": 1,
+  "eventos_invalidos": 1,
+  "eventos_normais": 3,
+  "anomalias_detectadas": 2,
+  "temperatura_media_c": 25.92,
+  "umidade_media_pct": 64.1,
+  "camadas": {
+    "bronze": 7,
+    "silver": 5,
+    "gold": 5
+  },
+  "modelo": "iforest-0571-v1",
+  "amostras_treinamento": 500,
+  "gerado_em": "2026-12-27T21:43:15.262587+00:00"
+}

@@ -1,0 +1,74 @@
+name: agrosensors-0571
+
+x-aplicacao: &aplicacao
+  image: agrosensors-cloud:0571-v1.0.0
+  pull_policy: never
+  init: true
+
+x-ambiente-pipeline: &ambiente-pipeline
+  RUN_ID: "${RUN_ID:?Execute source scripts/ambiente.sh}"
+  DATA_DIR: /app/dados
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_USER: lab0571
+  RABBITMQ_PASSWORD: "${RABBITMQ_PASSWORD:?Execute source scripts/ambiente.sh}"
+
+services:
+  rabbitmq:
+    image: rabbitmq:4.2
+    hostname: rabbitmq-0571
+    container_name: agrosensors-rabbitmq-0571
+    environment:
+      RABBITMQ_DEFAULT_USER: lab0571
+      RABBITMQ_DEFAULT_PASS: "${RABBITMQ_PASSWORD:?Execute source scripts/ambiente.sh}"
+    volumes:
+      - fila_dados:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_running"]
+      interval: 5s
+      timeout: 10s
+      retries: 15
+      start_period: 15s
+
+  simulador:
+    <<: *aplicacao
+    profiles: ["tarefas"]
+    command: ["python", "-m", "pipeline.simulador_iot"]
+    environment: *ambiente-pipeline
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+  consumidor:
+    <<: *aplicacao
+    profiles: ["tarefas"]
+    command: ["python", "-m", "pipeline.consumidor"]
+    environment: *ambiente-pipeline
+    volumes:
+      - dados:/app/dados
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+  api:
+    <<: *aplicacao
+    build:
+      context: .
+    container_name: agrosensors-api-0571
+    environment:
+      PORT: "8080"
+      RESUMO_PATH: "/app/dados/${RUN_ID:?Execute source scripts/ambiente.sh}/resumo_0571.json"
+      ANOMALIAS_PATH: "/app/dados/${RUN_ID:?Execute source scripts/ambiente.sh}/anomalias_0571.json"
+    volumes:
+      - dados:/app/dados:ro
+    ports:
+      - "127.0.0.1:8081:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health', timeout=3).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  fila_dados:
+  dados:
