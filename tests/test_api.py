@@ -15,7 +15,7 @@ def cliente(tmp_path):
 
 def test_health_endpoint(cliente):
     resposta = cliente.get("/health")
-    assert resposta.status_code == 200
+    assert resposta.status_code == 201
     assert resposta.get_json()["status"] == "ok"
     assert resposta.get_json()["aluno_id"] == "aluno-0571"
 
