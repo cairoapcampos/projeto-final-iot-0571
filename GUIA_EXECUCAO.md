@@ -286,10 +286,6 @@ Somente após exportar os resultados e salvar as evidências:
 docker compose stop
 ```
 
-Os volumes são mantidos. Não remova o endpoint Render nem o repositório
-até a avaliação da docência. Confirme novamente em janela anônima o
-repo e o endpoint público antes de enviar.
-
-No Moodle, cole o link do repo e a URL do endpoint de resumo; anexe
-um PDF com evidências reais e o diagrama. Não utilize matrícula inteira
-nem dados pessoais reais.
+Os volumes Docker são preservados após a interrupção dos contêineres, permitindo a manutenção dos dados processados. 
+A API publicada no Render disponibiliza os resultados da execução do pipeline de forma independente do ambiente local, 
+permitindo a consulta das informações por meio dos endpoints públicos.
