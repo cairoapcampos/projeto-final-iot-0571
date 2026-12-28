@@ -285,11 +285,3 @@ Somente após exportar os resultados e salvar as evidências:
 ```bash
 docker compose stop
 ```
-
-Os volumes são mantidos. Não remova o endpoint Render nem o repositório
-até a avaliação da docência. Confirme novamente em janela anônima o
-repo e o endpoint público antes de enviar.
-
-No Moodle, cole o link do repo e a URL do endpoint de resumo; anexe
-um PDF com evidências reais e o diagrama. Não utilize matrícula inteira
-nem dados pessoais reais.
